@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At dimension three the column sets still have full size. Equal basis indices are governed by orthonormality.",
+      "clause": "dimension-and-bases",
+      "conclusion": "This clause supplies the basis hypotheses for the weighted inequality to imply Choi separability.",
+      "definitions": "The basis vectors are columns. The conjugation on the first column gives its Hermitian inner product with the second.",
+      "dependencies": "Equation Two sets the squared overlap. The third subsection of Section Four specializes the number of bases to three.",
+      "hypotheses": "The Gram matrix condition imposes orthonormality. Exactly the distinct pairs of bases satisfy the squared overlap condition.",
+      "nonvacuity": "In dimension three the standard basis, Fourier basis, and a diagonally quadratic-phase-twisted Fourier basis form a triple.",
+      "quantifiers": "For every natural dimension at least three, all triples of bases and all cross-basis vector pairs are quantified.",
+      "scope_and_credit": "Siudzińska specializes to three bases. The arbitrary choice is explicit in the discussion after Equation Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the dimension is three the fourth spectral weight in the sum is one. The map formula allows zero spectral values.",
+      "clause": "map-and-weights",
+      "conclusion": "The computed entries give the action of the prescribed map on each standard matrix unit inside the Choi formula.",
+      "definitions": "Basis projectors are outer products. The identity, three dephasings, and depolarization have weights obtained by solving Equation Nine and imposing trace preservation.",
+      "dependencies": "Equations Three and Nine give the map and spectral parameterization. Equation Eleven places the map on the second tensor factor.",
+      "hypotheses": "Each basis is orthonormal and the real coefficients sum to one, so the map preserves trace under the basis hypotheses.",
+      "nonvacuity": "Four zero spectral values leave the depolarizing map with coefficient one, giving an admissible map for any admissible bases.",
+      "quantifiers": "The same four real spectral values determine the map for all matrix inputs and all Choi entries.",
+      "scope_and_credit": "The construction is the one used by Siudzińska, who cites Nathanson and Ruskai for the generalized Pauli map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities are weak, including repeated minima and zero eigenvalues. The lower bound has a positive denominator.",
+      "clause": "complete-positivity-and-nonnegativity",
+      "conclusion": "The two complete positivity bounds and nonnegativity specify the spectra on which the sufficiency implication is tested.",
+      "definitions": "The weighted sum is shared between both inequalities. The family of upper bounds is equivalent to the bound using the finite minimum because the dimension is positive.",
+      "dependencies": "Page two, Equation Ten and Appendix C, Equation C One give the bounds. Page four describes the nonnegative eigenvalue domain.",
+      "hypotheses": "The lower bound is minus the reciprocal of the dimension minus one, and each upper bound is one plus the dimension times an eigenvalue.",
+      "nonvacuity": "The all-zero spectrum satisfies the lower bound and every upper bound, as well as the nonnegativity requirement.",
+      "quantifiers": "Nonnegativity and the complete positivity upper bound hold for each of the four real eigenvalues.",
+      "scope_and_credit": "Appendix C sorts coordinates to integrate, and the question concerns the full family. The fourth coordinate retains its distinct weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hyperplane where the weighted sum equals one belongs to the antecedent in every admissible dimension.",
+      "clause": "sufficiency-direction",
+      "conclusion": "Choi separability is the consequent. Equation Thirty-One supplies the spectral condition to be tested for sufficiency.",
+      "definitions": "The antecedent uses the four-coordinate sum with the dimension minus two as the last coefficient, as in Equation Thirty-One.",
+      "dependencies": "Page five after Equation Thirty-One poses this implication. Page four gives the connection between Choi separability and entanglement breaking.",
+      "hypotheses": "The weighted sum is at most one in addition to the basis and channel hypotheses. There is no spectral ordering requirement.",
+      "nonvacuity": "The completely depolarizing map from the zero spectrum meets the antecedent, so the implication tests a nonempty class.",
+      "quantifiers": "The implication is universal over admissible dimensions, basis triples, and spectra, with the decomposition chosen for each instance.",
+      "scope_and_credit": "Siudzińska suggests sufficiency for the three-basis case. The reference to Nathanson and Ruskai on page five credits the necessary condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum-to-one clause excludes an empty decomposition. Allowing individual zero weights preserves the separability condition.",
+      "clause": "normalized-choi-and-separability",
+      "conclusion": "The entrywise sum of products of outer-product entries gives a finite convex combination of unit pure product projectors.",
+      "definitions": "The first tensor factor contains matrix units and the second contains their images. The dimension reciprocal normalizes the state.",
+      "dependencies": "The normalization and tensor order are in Equation Eleven. The separability characterization appears on page four in the second subsection of Section Four.",
+      "hypotheses": "Weights are nonnegative and sum to one. Each vector on each factor has squared norm one, and the map satisfies the preceding conditions.",
+      "nonvacuity": "For the completely depolarizing map the product computational basis projectors with equal weights give a finite decomposition.",
+      "quantifiers": "There exists a finite number of terms with real weights and two complex vectors per term. Equality holds at every pair of product-matrix indices.",
+      "scope_and_credit": "The explicit matrix coordinates represent Siudzińska's channel question through the normalized state associated to that channel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b4ee211f1a7872ee3833e1131582140271b8adf0e5c908603a42fc0bb5146e3",
+  "repository": "lean4human/L4H-20261211-192603-4C47-ThreeMutuallyUnbiasedBasesEntanglementBreaking",
+  "reviewer_operation": "site-review-RTmHVGPMhv9JkLaIKBSjFUJOuOIvwfMmQ3Vvgi8i6hg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third subsection of Section Four poses the sufficiency of Equation Thirty-One for generalized Pauli channels built from three mutually unbiased bases with nonnegative eigenvalues. Equations Two, Three, Nine, Ten and Eleven identify the basis condition, channel, spectral parameters, complete positivity and normalized Choi state. The second subsection of Section Four identifies the conclusion with Choi separability. The closing sentence of the third subsection and the dimension-dependent bounds of Appendix C set the scope across dimensions, with dimension three included. The five clauses preserve the full implication and its domain.",
+  "source_digest": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda",
+  "target_id": "proposition"
+}

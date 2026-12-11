@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 3$ be an integer. Take any three orthonormal bases $(u_{\\alpha,k})_{k=1}^d$ of $\\mathbb C^d$, indexed by $\\alpha=1,2,3$, which are pairwise mutually unbiased. Thus $|\\langle u_{\\alpha,k},u_{\\beta,\\ell}\\rangle|^2=1/d$ whenever $\\alpha\\ne\\beta$. Write $P_{\\alpha,k}=u_{\\alpha,k}u_{\\alpha,k}^*$ and set $\\Phi_\\alpha(X)=\\sum_{k=1}^dP_{\\alpha,k}XP_{\\alpha,k}$ and $\\Phi_0(X)=\\operatorname{Tr}(X)I_d/d$.",
+      "id": "dimension-and-bases",
+      "lean_fragment": "  ∀ (d : ℕ), 3 ≤ d →\n    ∀ (basis : Fin 3 → Fin d → Fin d → ℂ) (eigenvalue : Fin 4 → ℝ),\n      let inner (first second : Fin 3) (i j : Fin d) : ℂ :=\n        ∑ row : Fin d, star (basis first row i) * basis second row j\n      let delta (i j : Fin d) : ℂ := if i = j then 1 else 0\n      let weightedSum : ℝ :=\n        eigenvalue 0 + eigenvalue 1 + eigenvalue 2 + ((d : ℝ) - 2) * eigenvalue 3\n      let depolarizingWeight : ℝ :=\n        1 - (eigenvalue 0 + eigenvalue 1 + eigenvalue 2) + 2 * eigenvalue 3\n      let dephasedUnit (basisIndex : Fin 3)\n          (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        ∑ k : Fin d,\n          star (basis basisIndex inputRow k) * basis basisIndex inputColumn k *\n            basis basisIndex outputRow k * star (basis basisIndex outputColumn k)\n      let choi (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        (1 / (d : ℂ)) *\n          ((eigenvalue 3 : ℂ) * delta inputRow outputRow * delta inputColumn outputColumn +\n            (∑ basisIndex : Fin 3,\n              ((eigenvalue (Fin.castSucc basisIndex) - eigenvalue 3 : ℝ) : ℂ) *\n                dephasedUnit basisIndex inputRow outputRow inputColumn outputColumn) +\n            ((depolarizingWeight : ℂ) / (d : ℂ)) *\n              delta inputRow inputColumn * delta outputRow outputColumn)\n      (∀ basisIndex i j, inner basisIndex basisIndex i j = delta i j) →\n      (∀ first second, first ≠ second →\n        ∀ i j, Complex.normSq (inner first second i j) = 1 / (d : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any real eigenvalues $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$, set $s=\\lambda_1+\\lambda_2+\\lambda_3+(d-2)\\lambda_4$ and consider the trace-preserving generalized Pauli map\n$$\n\\Lambda(X)=\\lambda_4 X+\\sum_{\\alpha=1}^3(\\lambda_\\alpha-\\lambda_4)\\Phi_\\alpha(X)\n+\\bigl(1-\\lambda_1-\\lambda_2-\\lambda_3+2\\lambda_4\\bigr)\\Phi_0(X).\n$$",
+      "id": "map-and-weights",
+      "lean_fragment": "      let delta (i j : Fin d) : ℂ := if i = j then 1 else 0\n      let weightedSum : ℝ :=\n        eigenvalue 0 + eigenvalue 1 + eigenvalue 2 + ((d : ℝ) - 2) * eigenvalue 3\n      let depolarizingWeight : ℝ :=\n        1 - (eigenvalue 0 + eigenvalue 1 + eigenvalue 2) + 2 * eigenvalue 3\n      let dephasedUnit (basisIndex : Fin 3)\n          (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        ∑ k : Fin d,\n          star (basis basisIndex inputRow k) * basis basisIndex inputColumn k *\n            basis basisIndex outputRow k * star (basis basisIndex outputColumn k)\n      let choi (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        (1 / (d : ℂ)) *\n          ((eigenvalue 3 : ℂ) * delta inputRow outputRow * delta inputColumn outputColumn +\n            (∑ basisIndex : Fin 3,\n              ((eigenvalue (Fin.castSucc basisIndex) - eigenvalue 3 : ℝ) : ℂ) *\n                dephasedUnit basisIndex inputRow outputRow inputColumn outputColumn) +\n            ((depolarizingWeight : ℂ) / (d : ℂ)) *\n              delta inputRow inputColumn * delta outputRow outputColumn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume complete positivity, which here is the condition $-1/(d-1)\\le s\\le 1+d\\min_{1\\le\\alpha\\le4}\\lambda_\\alpha$, and assume $\\lambda_\\alpha\\ge 0$ for each $\\alpha=1,2,3,4$.",
+      "id": "complete-positivity-and-nonnegativity",
+      "lean_fragment": "      (∀ index, 0 ≤ eigenvalue index) →\n      (-1 / ((d : ℝ) - 1) ≤ weightedSum ∧\n        ∀ index, weightedSum ≤ 1 + (d : ℝ) * eigenvalue index) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $s\\le 1$ imply that $\\Lambda$ is entanglement breaking for every such choice of dimension, bases and eigenvalues? Equivalently, must the normalized Choi state",
+      "id": "sufficiency-direction",
+      "lean_fragment": "      (∀ basisIndex i j, inner basisIndex basisIndex i j = delta i j) →\n      (∀ first second, first ≠ second →\n        ∀ i j, Complex.normSq (inner first second i j) = 1 / (d : ℝ)) →\n      (∀ index, 0 ≤ eigenvalue index) →\n      (-1 / ((d : ℝ) - 1) ≤ weightedSum ∧\n        ∀ index, weightedSum ≤ 1 + (d : ℝ) * eigenvalue index) →\n      weightedSum ≤ 1 →\n      ∃ (terms : ℕ) (weight : Fin terms → ℝ)\n        (left right : Fin terms → Fin d → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $s\\le 1$ imply that $\\Lambda$ is entanglement breaking for every such choice of dimension, bases and eigenvalues? Equivalently, must the normalized Choi state\n$$\nJ(\\Lambda)=\\frac1d\\sum_{i,j=1}^d E_{ij}\\otimes\\Lambda(E_{ij})\n$$\nbe a finite convex combination of states $(uu^*)\\otimes(vv^*)$ with unit vectors $u,v\\in\\mathbb C^d$? Here $E_{ij}$ are the standard matrix units.",
+      "id": "normalized-choi-and-separability",
+      "lean_fragment": "      let choi (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        (1 / (d : ℂ)) *\n          ((eigenvalue 3 : ℂ) * delta inputRow outputRow * delta inputColumn outputColumn +\n            (∑ basisIndex : Fin 3,\n              ((eigenvalue (Fin.castSucc basisIndex) - eigenvalue 3 : ℝ) : ℂ) *\n                dephasedUnit basisIndex inputRow outputRow inputColumn outputColumn) +\n            ((depolarizingWeight : ℂ) / (d : ℂ)) *\n              delta inputRow inputColumn * delta outputRow outputColumn)\n      (∀ basisIndex i j, inner basisIndex basisIndex i j = delta i j) →\n      (∀ first second, first ≠ second →\n        ∀ i j, Complex.normSq (inner first second i j) = 1 / (d : ℝ)) →\n      (∀ index, 0 ≤ eigenvalue index) →\n      (-1 / ((d : ℝ) - 1) ≤ weightedSum ∧\n        ∀ index, weightedSum ≤ 1 + (d : ℝ) * eigenvalue index) →\n      weightedSum ≤ 1 →\n      ∃ (terms : ℕ) (weight : Fin terms → ℝ)\n        (left right : Fin terms → Fin d → ℂ),\n        (∀ term, 0 ≤ weight term) ∧\n        (∑ term, weight term) = 1 ∧\n        (∀ term, (∑ i, Complex.normSq (left term i)) = 1 ∧\n          (∑ a, Complex.normSq (right term a)) = 1) ∧\n        ∀ i a j b, choi i a j b =\n          ∑ term, (weight term : ℂ) *\n            (left term i * star (left term j)) * (right term a * star (right term b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1291f2be1c21caa4bffa64b4abd5b359b30990d",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the channel family, the complete positivity hypotheses, and the weighted bound. It asks for separability of the normalized Choi state for every admissible dimension, triple of bases, and spectrum.",
+      "credit": "Katarzyna Siudzińska proposed the sufficiency implication in Geometry of generalized Pauli channels. She credits M. Nathanson and M. B. Ruskai for the necessary inequality.",
+      "motivation": "Siudzińska found the same formula for a spectral-region volume ratio in the three-basis and maximal-basis settings. She asked whether the corresponding weighted eigenvalue inequality guarantees entanglement breaking in the three-basis setting.",
+      "statement": "Let $d\\ge 3$ be an integer. Take any three orthonormal bases $(u_{\\alpha,k})_{k=1}^d$ of $\\mathbb C^d$, indexed by $\\alpha=1,2,3$, which are pairwise mutually unbiased. Thus $|\\langle u_{\\alpha,k},u_{\\beta,\\ell}\\rangle|^2=1/d$ whenever $\\alpha\\ne\\beta$. Write $P_{\\alpha,k}=u_{\\alpha,k}u_{\\alpha,k}^*$ and set $\\Phi_\\alpha(X)=\\sum_{k=1}^dP_{\\alpha,k}XP_{\\alpha,k}$ and $\\Phi_0(X)=\\operatorname{Tr}(X)I_d/d$.\n\nFor any real eigenvalues $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$, set $s=\\lambda_1+\\lambda_2+\\lambda_3+(d-2)\\lambda_4$ and consider the trace-preserving generalized Pauli map\n$$\n\\Lambda(X)=\\lambda_4 X+\\sum_{\\alpha=1}^3(\\lambda_\\alpha-\\lambda_4)\\Phi_\\alpha(X)\n+\\bigl(1-\\lambda_1-\\lambda_2-\\lambda_3+2\\lambda_4\\bigr)\\Phi_0(X).\n$$\nAssume complete positivity, which here is the condition $-1/(d-1)\\le s\\le 1+d\\min_{1\\le\\alpha\\le4}\\lambda_\\alpha$, and assume $\\lambda_\\alpha\\ge 0$ for each $\\alpha=1,2,3,4$.\n\nDoes $s\\le 1$ imply that $\\Lambda$ is entanglement breaking for every such choice of dimension, bases and eigenvalues? Equivalently, must the normalized Choi state\n$$\nJ(\\Lambda)=\\frac1d\\sum_{i,j=1}^d E_{ij}\\otimes\\Lambda(E_{ij})\n$$\nbe a finite convex combination of states $(uu^*)\\otimes(vv^*)$ with unit vectors $u,v\\in\\mathbb C^d$? Here $E_{ij}$ are the standard matrix units.",
+      "title": "Siudzińska’s entanglement-breaking conjecture for three mutually unbiased bases"
+    },
+    "zh": {
+      "contribution": "题面明确通道的构造、完全正假设及加权和上界，询问对每个容许维数、每组三个相互无偏的基和每组容许本征值，归一化的乔伊态是否可分。",
+      "credit": "Katarzyna Siudzińska 在《广义泡利通道的几何》中提出充分性问题。论文将必要不等式归于 M. Nathanson 和 M. B. Ruskai。",
+      "motivation": "Siudzińska 发现在三组基和最大组数的情形下，相关本征值区域的体积比公式相同。她由此提出三组基情形下的加权本征值不等式是否足以保证通道破坏纠缠。",
+      "statement": "设 $d\\ge 3$ 为整数。任取 $\\mathbb C^d$ 中三组两两相互无偏的正交归一基 $(u_{\\alpha,k})_{k=1}^d$，其中 $\\alpha=1,2,3$。也就是说，当 $\\alpha\\ne\\beta$ 时，$|\\langle u_{\\alpha,k},u_{\\beta,\\ell}\\rangle|^2=1/d$。记 $P_{\\alpha,k}=u_{\\alpha,k}u_{\\alpha,k}^*$，并设 $\\Phi_\\alpha(X)=\\sum_{k=1}^dP_{\\alpha,k}XP_{\\alpha,k}$ 以及 $\\Phi_0(X)=\\operatorname{Tr}(X)I_d/d$。\n\n对任意实本征值 $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$，令 $s=\\lambda_1+\\lambda_2+\\lambda_3+(d-2)\\lambda_4$，并考虑保迹的广义泡利映射\n$$\n\\Lambda(X)=\\lambda_4 X+\\sum_{\\alpha=1}^3(\\lambda_\\alpha-\\lambda_4)\\Phi_\\alpha(X)\n+\\bigl(1-\\lambda_1-\\lambda_2-\\lambda_3+2\\lambda_4\\bigr)\\Phi_0(X).\n$$\n假设映射完全正，即 $-1/(d-1)\\le s\\le 1+d\\min_{1\\le\\alpha\\le4}\\lambda_\\alpha$，并且对每个 $\\alpha=1,2,3,4$ 都有 $\\lambda_\\alpha\\ge 0$。\n\n对上述任意维数、基和本征值，条件 $s\\le 1$ 是否蕴含 $\\Lambda$ 是纠缠破坏通道？等价地，归一化的 Choi 态\n$$\nJ(\\Lambda)=\\frac1d\\sum_{i,j=1}^d E_{ij}\\otimes\\Lambda(E_{ij})\n$$\n是否必为形如 $(uu^*)\\otimes(vv^*)$ 的态的有限凸组合，其中 $u,v\\in\\mathbb C^d$ 为单位向量？这里 $E_{ij}$ 表示标准矩阵单位。",
+      "title": "Siudzińska 关于三组相互无偏基的纠缠破坏猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192603-4C47-ThreeMutuallyUnbiasedBasesEntanglementBreaking",
+  "review_scope": {
+    "boundary_cases": "Dimension three is included and the fourth spectral weight is then one. Zero eigenvalues and equality in the weighted bound are included. Zero coefficients in a decomposition are permitted.",
+    "correspondence": {
+      "conclusion": "The weighted eigenvalue sum being at most one is the antecedent. The conclusion is the existence of a finite convex decomposition of the normalized Choi state into unit pure product states.",
+      "correspondence": "Finite indices encode columns and matrix coordinates. The Choi entries follow by applying the map to standard matrix units, and the pointwise family of complete positivity upper bounds is equivalent to the minimum form.",
+      "definitions": "The orthonormal bases and squared overlaps use Equation Two. The projections, map and spectral parameterization use Equations Three and Nine. Equation Eleven fixes the normalized Choi convention.",
+      "hypotheses": "The dimension is an integer at least three. The bases are pairwise mutually unbiased, the four spectral parameters are nonnegative, and Equation Ten gives the complete positivity bounds specialized in Appendix C.",
+      "reviewer": "site-review-RTmHVGPMhv9JkLaIKBSjFUJOuOIvwfMmQ3Vvgi8i6hg",
+      "scope": "The dimension range follows the three-basis subsection, its comparison at dimension three, and Appendix C. Page five specifies dimension three in the volume-bound sentence, while the ensuing sufficiency suggestion uses three as the number of bases. The volume formulas and the arbitrary-basis-count questions have separate source coordinates.",
+      "source_statement": "Page five, Section Four, third subsection, Equation Thirty-One and the ensuing suggestion of sufficiency pose the open implication for the three-basis family."
+    },
+    "dependencies": "The correspondence uses the source equations and the standard characterization of entanglement breaking by Choi separability, cited on page four. The frozen proposition imports Mathlib and defines its matrix entries directly.",
+    "domains": "Natural dimensions, three indexed complex orthonormal bases, four real spectral coordinates, and finite complex matrix indices give the domains of the target.",
+    "nonvacuity": "The computational, Fourier, and quadratic-phase Fourier bases in dimension three supply a triple. All four eigenvalues can be zero, yielding the completely depolarizing channel and its separable Choi state.",
+    "preparer": "site-publication-e1291f2be1c21caa4bffa64b4abd5b359b30990d",
+    "reviewer": "site-review-RTmHVGPMhv9JkLaIKBSjFUJOuOIvwfMmQ3Vvgi8i6hg",
+    "source_sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda",
+    "target_digest": "ce2208dfb50cf49bb6fc3d9ec1a55d456bb7890ba8746fcf0b287f20223dec12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Katarzyna Siudzińska"
+    ],
+    "locator": "Page five, Section Four, third subsection, Equation Thirty-One and the following paragraph. The channel construction, complete-positivity condition and normalized Choi state are given on page two.",
+    "path": "README.md",
+    "prior_credit": "Katarzyna Siudzińska suggested the sufficiency implication in Geometry of generalized Pauli channels. She cites M. Nathanson and M. B. Ruskai for the necessary inequality.",
+    "revision": "e1291f2be1c21caa4bffa64b4abd5b359b30990d",
+    "sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda"
+  },
+  "source_digest": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda",
+  "sources": {
+    "README.md": {
+      "sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →\n    ∀ (basis : Fin 3 → Fin d → Fin d → ℂ) (eigenvalue : Fin 4 → ℝ),\n      let inner (first second : Fin 3) (i j : Fin d) : ℂ :=\n        ∑ row : Fin d, star (basis first row i) * basis second row j\n      let delta (i j : Fin d) : ℂ := if i = j then 1 else 0\n      let weightedSum : ℝ :=\n        eigenvalue 0 + eigenvalue 1 + eigenvalue 2 + ((d : ℝ) - 2) * eigenvalue 3\n      let depolarizingWeight : ℝ :=\n        1 - (eigenvalue 0 + eigenvalue 1 + eigenvalue 2) + 2 * eigenvalue 3\n      let dephasedUnit (basisIndex : Fin 3)\n          (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        ∑ k : Fin d,\n          star (basis basisIndex inputRow k) * basis basisIndex inputColumn k *\n            basis basisIndex outputRow k * star (basis basisIndex outputColumn k)\n      let choi (inputRow outputRow inputColumn outputColumn : Fin d) : ℂ :=\n        (1 / (d : ℂ)) *\n          ((eigenvalue 3 : ℂ) * delta inputRow outputRow * delta inputColumn outputColumn +\n            (∑ basisIndex : Fin 3,\n              ((eigenvalue (Fin.castSucc basisIndex) - eigenvalue 3 : ℝ) : ℂ) *\n                dephasedUnit basisIndex inputRow outputRow inputColumn outputColumn) +\n            ((depolarizingWeight : ℂ) / (d : ℂ)) *\n              delta inputRow inputColumn * delta outputRow outputColumn)\n      (∀ basisIndex i j, inner basisIndex basisIndex i j = delta i j) →\n      (∀ first second, first ≠ second →\n        ∀ i j, Complex.normSq (inner first second i j) = 1 / (d : ℝ)) →\n      (∀ index, 0 ≤ eigenvalue index) →\n      (-1 / ((d : ℝ) - 1) ≤ weightedSum ∧\n        ∀ index, weightedSum ≤ 1 + (d : ℝ) * eigenvalue index) →\n      weightedSum ≤ 1 →\n      ∃ (terms : ℕ) (weight : Fin terms → ℝ)\n        (left right : Fin terms → Fin d → ℂ),\n        (∀ term, 0 ≤ weight term) ∧\n        (∑ term, weight term) = 1 ∧\n        (∀ term, (∑ i, Complex.normSq (left term i)) = 1 ∧\n          (∑ a, Complex.normSq (right term a)) = 1) ∧\n        ∀ i a j b, choi i a j b =\n          ∑ term, (weight term : ℂ) *\n            (left term i * star (left term j)) * (right term a * star (right term b))\n",
+    "state": "preparing",
+    "target_digest": "ce2208dfb50cf49bb6fc3d9ec1a55d456bb7890ba8746fcf0b287f20223dec12"
+  },
+  "target_id": "proposition"
+}
