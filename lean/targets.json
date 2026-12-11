@@ -24,6 +24,30 @@
           "value": "判定加权本征值不等式是否足以保证由任意三组相互无偏基构造且本征值非负的广义泡利通道具有纠缠破坏性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three is included and the fourth spectral weight is then one. Zero eigenvalues and equality in the weighted bound are included. Zero coefficients in a decomposition are permitted.",
+        "correspondence": {
+          "conclusion": "The weighted eigenvalue sum being at most one is the antecedent. The conclusion is the existence of a finite convex decomposition of the normalized Choi state into unit pure product states.",
+          "correspondence": "Finite indices encode columns and matrix coordinates. The Choi entries follow by applying the map to standard matrix units, and the pointwise family of complete positivity upper bounds is equivalent to the minimum form.",
+          "definitions": "The orthonormal bases and squared overlaps use Equation Two. The projections, map and spectral parameterization use Equations Three and Nine. Equation Eleven fixes the normalized Choi convention.",
+          "hypotheses": "The dimension is an integer at least three. The bases are pairwise mutually unbiased, the four spectral parameters are nonnegative, and Equation Ten gives the complete positivity bounds specialized in Appendix C.",
+          "reviewer": "site-review-RTmHVGPMhv9JkLaIKBSjFUJOuOIvwfMmQ3Vvgi8i6hg",
+          "scope": "The dimension range follows the three-basis subsection, its comparison at dimension three, and Appendix C. Page five specifies dimension three in the volume-bound sentence, while the ensuing sufficiency suggestion uses three as the number of bases. The volume formulas and the arbitrary-basis-count questions have separate source coordinates.",
+          "source_statement": "Page five, Section Four, third subsection, Equation Thirty-One and the ensuing suggestion of sufficiency pose the open implication for the three-basis family."
+        },
+        "dependencies": "The correspondence uses the source equations and the standard characterization of entanglement breaking by Choi separability, cited on page four. The frozen proposition imports Mathlib and defines its matrix entries directly.",
+        "domains": "Natural dimensions, three indexed complex orthonormal bases, four real spectral coordinates, and finite complex matrix indices give the domains of the target.",
+        "evidence": {
+          "audit_sha256": "724f01542980242a840ae3ddf37cf91856f5745c06f3eeb53eb4a3173e1beb0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b4ee211f1a7872ee3833e1131582140271b8adf0e5c908603a42fc0bb5146e3"
+        },
+        "nonvacuity": "The computational, Fourier, and quadratic-phase Fourier bases in dimension three supply a triple. All four eigenvalues can be zero, yielding the completely depolarizing channel and its separable Choi state.",
+        "preparer": "site-publication-e1291f2be1c21caa4bffa64b4abd5b359b30990d",
+        "reviewer": "site-review-RTmHVGPMhv9JkLaIKBSjFUJOuOIvwfMmQ3Vvgi8i6hg",
+        "source_sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda",
+        "target_digest": "ce2208dfb50cf49bb6fc3d9ec1a55d456bb7890ba8746fcf0b287f20223dec12"
+      },
       "source": {
         "authors": [
           "Katarzyna Siudzińska"
@@ -34,7 +58,7 @@
         "revision": "e1291f2be1c21caa4bffa64b4abd5b359b30990d",
         "sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce2208dfb50cf49bb6fc3d9ec1a55d456bb7890ba8746fcf0b287f20223dec12"
     }
   }
