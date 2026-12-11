@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192603-4C47-ThreeMutuallyUnbiasedBasesEntanglementBreaking",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 3$ be an integer. Take any three orthonormal bases $(u_{\\alpha,k})_{k=1}^d$ of $\\mathbb C^d$, indexed by $\\alpha=1,2,3$, which are pairwise mutually unbiased. Thus $|\\langle u_{\\alpha,k},u_{\\beta,\\ell}\\rangle|^2=1/d$ whenever $\\alpha\\ne\\beta$. Write $P_{\\alpha,k}=u_{\\alpha,k}u_{\\alpha,k}^*$ and set $\\Phi_\\alpha(X)=\\sum_{k=1}^dP_{\\alpha,k}XP_{\\alpha,k}$ and $\\Phi_0(X)=\\operatorname{Tr}(X)I_d/d$.\n\nFor any real eigenvalues $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$, set $s=\\lambda_1+\\lambda_2+\\lambda_3+(d-2)\\lambda_4$ and consider the trace-preserving generalized Pauli map\n$$\n\\Lambda(X)=\\lambda_4 X+\\sum_{\\alpha=1}^3(\\lambda_\\alpha-\\lambda_4)\\Phi_\\alpha(X)\n+\\bigl(1-\\lambda_1-\\lambda_2-\\lambda_3+2\\lambda_4\\bigr)\\Phi_0(X).\n$$\nAssume complete positivity, which here is the condition $-1/(d-1)\\le s\\le 1+d\\min_{1\\le\\alpha\\le4}\\lambda_\\alpha$, and assume $\\lambda_\\alpha\\ge 0$ for each $\\alpha=1,2,3,4$.\n\nDoes $s\\le 1$ imply that $\\Lambda$ is entanglement breaking for every such choice of dimension, bases and eigenvalues? Equivalently, must the normalized Choi state\n$$\nJ(\\Lambda)=\\frac1d\\sum_{i,j=1}^d E_{ij}\\otimes\\Lambda(E_{ij})\n$$\nbe a finite convex combination of states $(uu^*)\\otimes(vv^*)$ with unit vectors $u,v\\in\\mathbb C^d$? Here $E_{ij}$ are the standard matrix units.",
+          "title": "Siudzińska’s entanglement-breaking conjecture for three mutually unbiased bases",
+          "value": "Determine whether the weighted eigenvalue inequality guarantees entanglement breaking for generalized Pauli channels with nonnegative eigenvalues constructed from any three mutually unbiased bases."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 3$ 为整数。任取 $\\mathbb C^d$ 中三组两两相互无偏的正交归一基 $(u_{\\alpha,k})_{k=1}^d$，其中 $\\alpha=1,2,3$。也就是说，当 $\\alpha\\ne\\beta$ 时，$|\\langle u_{\\alpha,k},u_{\\beta,\\ell}\\rangle|^2=1/d$。记 $P_{\\alpha,k}=u_{\\alpha,k}u_{\\alpha,k}^*$，并设 $\\Phi_\\alpha(X)=\\sum_{k=1}^dP_{\\alpha,k}XP_{\\alpha,k}$ 以及 $\\Phi_0(X)=\\operatorname{Tr}(X)I_d/d$。\n\n对任意实本征值 $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$，令 $s=\\lambda_1+\\lambda_2+\\lambda_3+(d-2)\\lambda_4$，并考虑保迹的广义泡利映射\n$$\n\\Lambda(X)=\\lambda_4 X+\\sum_{\\alpha=1}^3(\\lambda_\\alpha-\\lambda_4)\\Phi_\\alpha(X)\n+\\bigl(1-\\lambda_1-\\lambda_2-\\lambda_3+2\\lambda_4\\bigr)\\Phi_0(X).\n$$\n假设映射完全正，即 $-1/(d-1)\\le s\\le 1+d\\min_{1\\le\\alpha\\le4}\\lambda_\\alpha$，并且对每个 $\\alpha=1,2,3,4$ 都有 $\\lambda_\\alpha\\ge 0$。\n\n对上述任意维数、基和本征值，条件 $s\\le 1$ 是否蕴含 $\\Lambda$ 是纠缠破坏通道？等价地，归一化的 Choi 态\n$$\nJ(\\Lambda)=\\frac1d\\sum_{i,j=1}^d E_{ij}\\otimes\\Lambda(E_{ij})\n$$\n是否必为形如 $(uu^*)\\otimes(vv^*)$ 的态的有限凸组合，其中 $u,v\\in\\mathbb C^d$ 为单位向量？这里 $E_{ij}$ 表示标准矩阵单位。",
+          "title": "Siudzińska 关于三组相互无偏基的纠缠破坏猜想",
+          "value": "判定加权本征值不等式是否足以保证由任意三组相互无偏基构造且本征值非负的广义泡利通道具有纠缠破坏性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Katarzyna Siudzińska"
+        ],
+        "locator": "Page five, Section Four, third subsection, Equation Thirty-One and the following paragraph. The channel construction, complete-positivity condition and normalized Choi state are given on page two.",
+        "path": "README.md",
+        "prior_credit": "Katarzyna Siudzińska suggested the sufficiency implication in Geometry of generalized Pauli channels. She cites M. Nathanson and M. B. Ruskai for the necessary inequality.",
+        "revision": "e1291f2be1c21caa4bffa64b4abd5b359b30990d",
+        "sha256": "4d5caf3e0ff9577cb1eb195088e506e6fecea83d174ba977e154a0ed7310deda"
+      },
+      "state": "preparing",
+      "target_digest": "ce2208dfb50cf49bb6fc3d9ec1a55d456bb7890ba8746fcf0b287f20223dec12"
+    }
+  }
 }
